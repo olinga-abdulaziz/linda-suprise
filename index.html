@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Romantic Expressions for Linda</title>
+  <style>
+    body {
+      background: linear-gradient(45deg, #0d0d0d, #1a001a, #330033);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: white;
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+      padding: 5%;
+      overflow: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: #ff4081;
+      text-shadow: 0 0 10px #ff4da6, 0 0 20px #ff1a75, 0 0 30px #ff0066;
+      animation: glow 2s ease-in-out infinite alternate;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 5px #ff1a75, 0 0 10px #ff4081, 0 0 20px #ff4da6;
+      }
+      to {
+        text-shadow: 0 0 20px #ff4081, 0 0 40px #ff1a75, 0 0 60px #ff4da6;
+      }
+    }
+
+    .expressions {
+      margin-top: 20px;
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      padding: 0 10px;
+    }
+
+    .expression {
+      display: none;
+      margin: 15px 0;
+    }
+
+    .visible {
+      display: block;
+      animation: fade 2s ease-in-out;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Surprise button */
+    button {
+      margin-top: 20px;
+      padding: 10px 18px;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      border: none;
+      border-radius: 25px;
+      background: #ff4081;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff4081, 0 0 20px #ff1a75;
+      transition: transform 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden-note {
+      display: none;
+      margin-top: 15px;
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      color: #ffccff;
+      animation: fade 2s ease-in-out;
+      padding: 0 10px;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: #ff4081;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 480px) {
+      .heart {
+        font-size: 18px;
+      }
+      button {
+        padding: 8px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>You are amazing, Linda ❤🔥</h1>
+  
+  <div class="expressions">
+    <div class="expression">🌹 Every time I think of you, my heart smiles.</div>
+    <div class="expression">✨ You light up my world more than the stars do.</div>
+    <div class="expression">💕 Being with you feels like home.</div>
+    <div class="expression">🔥 You are the spark that makes my soul glow.</div>
+    <div class="expression">💖 I fall for you more every day, Linda.</div>
+  </div>
+
+  <button onclick="showSurprise()">💌 Click for a Surprise</button>
+  <div class="hidden-note" id="note">🌙 Linda, you are my dream come true. I love you endlessly ❤️</div>
+
+  <script>
+    const expressions = document.querySelectorAll(".expression");
+    let index = 0;
+
+    function showExpression() {
+      expressions.forEach(exp => exp.classList.remove("visible"));
+      expressions[index].classList.add("visible");
+      index = (index + 1) % expressions.length;
+    }
+
+    showExpression();
+    setInterval(showExpression, 3000);
+
+    // Surprise button
+    function showSurprise() {
+      document.getElementById("note").style.display = "block";
+      createHearts();
+    }
+
+    // Floating hearts
+    function createHearts() {
+      for (let i = 0; i < 8; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 18 + 18 + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+  </script>
+</body>
+</html>
